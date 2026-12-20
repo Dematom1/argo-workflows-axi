@@ -22,8 +22,13 @@ pnpm run format:check && pnpm run lint && pnpm run build && pnpm run check:skill
 
 If you change `src/skill.ts` or the CLI description, run `pnpm run build:skill` and commit the regenerated `skills/argo-workflows-axi/SKILL.md`.
 
+## Dependency updates
+
+Dependabot opens weekly npm and GitHub Actions updates, grouped into minor and patch updates. Once every required check passes, a minor or patch update merges itself (`dependabot-auto-merge.yml`); a major update waits for a maintainer. Major updates of `@toon-format/toon` are ignored, because the tools keep its 2.x output encoding. Runtime dependency updates use the `fix:` prefix so they release as patch versions, since their exact pins mean users only get the fix through a release; development dependency updates use `chore:` and release nothing.
+
 ## Releases
 
 Use conventional commit messages (`feat:`, `fix:`, `docs:`, ...). See [README.md#releases](README.md#releases) for the release and recovery process.
 
+- Releases follow a monthly cadence. release-please keeps the release pull request current each Monday, and `monthly-release.yml` merges it on the first Monday of the month. For an urgent fix, run `monthly-release.yml` by hand from main with dry-run turned off.
 - Do not hand-edit `CHANGELOG.md` or `.release-please-manifest.json`, and do not bump `package.json`'s `version` by hand. release-please owns them. `guard-generated-files.yml` fails a PR that edits the first two.
