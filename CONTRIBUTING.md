@@ -24,7 +24,7 @@ If you change `src/skill.ts` or the CLI description, run `pnpm run build:skill` 
 
 ## Dependency updates
 
-Dependabot opens weekly npm and GitHub Actions updates, grouped into minor and patch updates. Once every required check passes, a minor or patch update merges itself (`dependabot-auto-merge.yml`); a major update waits for a maintainer. Major updates of `@toon-format/toon` are ignored, because the tools keep its 2.x output encoding. Runtime dependency updates use the `fix:` prefix so they release as patch versions, since their exact pins mean users only get the fix through a release; development dependency updates use `chore:` and release nothing.
+Dependabot opens weekly npm and GitHub Actions updates, grouped into minor and patch updates. Once every required check passes, a minor or patch update merges itself (`dependabot-auto-merge.yml`) without a maintainer's approval, as the maintainer decided; a major update waits for a maintainer. Major updates of `@toon-format/toon` are ignored, because the tools keep its 2.x output encoding. Runtime dependency updates use the `fix:` prefix so they release as patch versions, since their exact pins mean users only get the fix through a release; development dependency updates use `chore:` and release nothing.
 
 ## Releases
 

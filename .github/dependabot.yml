@@ -20,6 +20,12 @@ updates:
       # would change every tool's output encoding. Minor and patch still flow.
       - dependency-name: "@toon-format/toon"
         update-types: ["version-update:semver-major"]
+      # axi-sdk-js 0.1.14 deletes unrelated user hooks whose command contains
+      # the marker text, so it stays on 0.1.13 until upstream fixes that. Both
+      # minor and patch are held, because Dependabot may label a 0.x bump patch.
+      - dependency-name: "axi-sdk-js"
+        update-types:
+          ["version-update:semver-minor", "version-update:semver-patch"]
 
   - package-ecosystem: github-actions
     directory: /
