@@ -47,11 +47,18 @@ const results = [];
 let cleanupFailed = false;
 let current; // { lease, clusterName, kubeconfig }
 
+/** The shell's own ARGO_* settings (a token, a server) must not reach the clients under test. */
+function hermeticEnv() {
+  return Object.fromEntries(
+    Object.entries(process.env).filter(([name]) => !name.startsWith("ARGO_")),
+  );
+}
+
 function run(cmd, cmdArgs, { env = {}, allowFail = false, input } = {}) {
   const out = spawnSync(cmd, cmdArgs, {
     encoding: "utf8",
     input,
-    env: { ...process.env, ...env },
+    env: { ...hermeticEnv(), ...env },
     maxBuffer: 256 * 1024 * 1024,
   });
   if (out.status !== 0 && !allowFail)
@@ -390,7 +397,6 @@ async function labFor(minor) {
     XDG_CONFIG_HOME: join(home, ".config"),
     KUBECONFIG: kubeconfig,
     ARGO_NAMESPACE: NS,
-    ARGO_SERVER: "",
   };
   const rawArgo = (a, o = {}) =>
     run("argo", [...a, "--loglevel=error"], {
