@@ -2,7 +2,7 @@
 // Not part of `pnpm test` (tests never touch a real cluster; see CONTRIBUTING).
 //
 //   pnpm run build
-//   node test/live-lab.mjs [--versions 3.7,4.1] [--record] [--keep] [--kubeconfig <file>]
+//   node test/live-lab.mjs [--versions 3.7,4.1] [--record]
 //
 // Needs docker, kind, kubectl, network access to github.com, and optionally
 // `dibs` (used to lease and expire the cluster). Each version gets its own
@@ -14,8 +14,7 @@
 // Timestamps are rebased and ids, IPs and cluster names normalized, so an
 // unchanged Argo leaves only timestamp-bucket noise in the diff; a changed
 // shape shows up in shape.json. The cluster and scratch folder are removed on
-// exit unless --keep; if deleting the cluster fails they are kept and the
-// script exits 1. --kubeconfig reuses a cluster you created (never deleted).
+// exit; if deleting the cluster fails they are kept and the script exits 1.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -40,8 +39,6 @@ const option = (name, fallback) =>
   args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 const minors = option("--versions", "3.7,4.1").split(",");
 const record = flag("--record");
-const keep = flag("--keep");
-const givenKubeconfig = option("--kubeconfig");
 const fixtureRoot = join(root, "test", "fixtures", "live");
 const work = mkdtempSync(join(tmpdir(), "argo-workflows-axi-live-lab-"));
 const NS = "argo";
@@ -76,7 +73,7 @@ function check(name, fn) {
 }
 
 function removeCluster() {
-  if (!current || keep || givenKubeconfig) return;
+  if (!current) return;
   const { lease, clusterName } = current;
   const removal = lease
     ? run("dibs", ["release", lease, "--confirm"], { allowFail: true })
@@ -94,7 +91,6 @@ function removeCluster() {
 }
 function cleanup() {
   removeCluster();
-  if (keep) return console.log(`kept: ${work}`);
   if (!cleanupFailed) rmSync(work, { recursive: true, force: true });
 }
 for (const [signal, code] of [
@@ -158,10 +154,6 @@ async function downloadArgo(tag, dir) {
 // ---------------------------------------------------------------- cluster
 
 function leaseCluster(tag) {
-  if (givenKubeconfig) {
-    current = { kubeconfig: givenKubeconfig };
-    return givenKubeconfig;
-  }
   const dibs = run("dibs", ["--version"], { allowFail: true }).status === 0;
   if (dibs) {
     const made = JSON.parse(
