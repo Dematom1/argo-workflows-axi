@@ -3,6 +3,11 @@ name: release-please
 on:
   push:
     branches: [main]
+  # Heals a push-triggered run that failed on a GitHub error: nothing else
+  # would retry it until the next push to main. Runs before the monthly
+  # release merge so the release pull request is current when it is merged.
+  schedule:
+    - cron: "0 6 * * 1" # Monday 06:00 UTC
   workflow_dispatch:
     inputs:
       tag:
@@ -39,7 +44,7 @@ jobs:
           fi
       - name: Create release app token
         id: app-token
-        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}

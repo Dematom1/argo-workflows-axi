@@ -46,7 +46,7 @@ Or with zero setup, tell your agent: Execute `npx -y argo-workflows-axi` to see 
 
 Tested on Linux and macOS. Windows is not tested or supported yet; config paths, credential storage, and hooks are present but unvalidated on Windows. Printed command examples use POSIX shell quoting and are not copy-pasteable in the default Windows shell.
 
-- Node.js 20 or newer
+- Node.js 22.12 or newer
 - The [`argo` CLI](https://github.com/argoproj/argo-workflows/releases), **v3.7 through v4.1** (`ctx` warns outside that range)
 - `kubectl` (optional) so the tool can show which Kubernetes context and namespace a command lands in. It only reads local kubeconfig names, never credentials and never the cluster.
 
