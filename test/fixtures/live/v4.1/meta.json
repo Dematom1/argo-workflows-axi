@@ -1,0 +1,7 @@
+{
+  "argoVersion": "argo: v4.1.8",
+  "release": "v4.1.8",
+  "kubernetes": "v1.37.0",
+  "recordedWith": "node test/live-lab.mjs --record",
+  "notes": "Timestamps are rebased to 2026-01-01 in 30 second buckets; ids, IPs and cluster names are normalized."
+}

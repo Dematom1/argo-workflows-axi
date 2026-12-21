@@ -1,0 +1,12 @@
+{
+  "valid": {
+    "exit": 0,
+    "stdout": "no linting errors found!\n",
+    "stderr": ""
+  },
+  "invalid": {
+    "exit": 1,
+    "stdout": "<file>: in \"lab-invalid\" (Workflow): template name 'missing' undefined\n",
+    "stderr": ""
+  }
+}

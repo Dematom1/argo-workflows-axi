@@ -1,0 +1,2 @@
+[34mlab-ok: hi[0m
+[34mlab-ok: time="2026-01-01T00:00:00Z" level=info msg="sub-process exited" argo=true error="<nil>"[0m

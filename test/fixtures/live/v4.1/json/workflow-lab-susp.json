@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "name": "lab-susp",
+    "namespace": "argo",
+    "uid": "uid-3",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "labels": {
+      "workflows.argoproj.io/completed": "false",
+      "workflows.argoproj.io/phase": "Running"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Workflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-susp\",\"namespace\":\"argo\"},\"spec\":{\"entrypoint\":\"main\",\"templates\":[{\"name\":\"main\",\"steps\":[[{\"name\":\"wait\",\"template\":\"pause\"}]]},{\"name\":\"pause\",\"suspend\":{}}]}}\n",
+      "workflows.argoproj.io/pod-name-format": "v2",
+      "workflows.argoproj.io/trace-id": "275192da2910807ed635646cd4012c79"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "steps": [
+          [
+            {
+              "name": "wait",
+              "template": "pause",
+              "arguments": {}
+            }
+          ]
+        ]
+      },
+      {
+        "name": "pause",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "suspend": {}
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {}
+  },
+  "status": {
+    "phase": "Running",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "finishedAt": null,
+    "progress": "0/1",
+    "nodes": {
+      "lab-susp": {
+        "id": "lab-susp",
+        "name": "lab-susp",
+        "displayName": "lab-susp",
+        "type": "Steps",
+        "templateName": "main",
+        "templateScope": "local/lab-susp",
+        "phase": "Running",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1",
+        "children": [
+          "lab-susp-712172958"
+        ]
+      },
+      "lab-susp-3369976273": {
+        "id": "lab-susp-3369976273",
+        "name": "lab-susp[0].wait",
+        "displayName": "wait",
+        "type": "Suspend",
+        "templateName": "pause",
+        "templateScope": "local/lab-susp",
+        "phase": "Running",
+        "boundaryID": "lab-susp",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1"
+      },
+      "lab-susp-712172958": {
+        "id": "lab-susp-712172958",
+        "name": "lab-susp[0]",
+        "displayName": "[0]",
+        "type": "StepGroup",
+        "templateScope": "local/lab-susp",
+        "phase": "Running",
+        "boundaryID": "lab-susp",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1",
+        "nodeFlag": {},
+        "children": [
+          "lab-susp-3369976273"
+        ]
+      }
+    },
+    "artifactRepositoryRef": {
+      "configMap": "artifact-repositories",
+      "key": "default-v1",
+      "namespace": "argo",
+      "artifactRepository": {
+        "archiveLogs": false
+      }
+    },
+    "artifactGCStatus": {
+      "notSpecified": true
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "name": "lab-template",
+    "namespace": "argo",
+    "uid": "uid-9",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"WorkflowTemplate\",\"metadata\":{\"annotations\":{},\"name\":\"lab-template\",\"namespace\":\"argo\"},\"spec\":{\"arguments\":{\"parameters\":[{\"name\":\"date\"},{\"enum\":[\"eu\",\"us\"],\"name\":\"region\",\"value\":\"eu\"},{\"name\":\"api-token\",\"value\":\"s3cr3t-default\"}]},\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"command\":[\"echo\",\"hi\"],\"image\":\"busybox:1.37\"},\"name\":\"main\"}]}}\n"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "echo",
+            "hi"
+          ],
+          "resources": {}
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {
+      "parameters": [
+        {
+          "name": "date"
+        },
+        {
+          "name": "region",
+          "value": "eu",
+          "enum": [
+            "eu",
+            "us"
+          ]
+        },
+        {
+          "name": "api-token",
+          "value": "s3cr3t-default"
+        }
+      ]
+    }
+  }
+}

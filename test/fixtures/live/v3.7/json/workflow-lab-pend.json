@@ -1,0 +1,81 @@
+{
+  "metadata": {
+    "name": "lab-pend",
+    "namespace": "argo",
+    "uid": "uid-1",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "labels": {
+      "workflows.argoproj.io/completed": "false",
+      "workflows.argoproj.io/phase": "Running"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Workflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-pend\",\"namespace\":\"argo\"},\"spec\":{\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"command\":[\"echo\",\"hi\"],\"image\":\"busybox:1.37\"},\"name\":\"main\",\"nodeSelector\":{\"lab\":\"nowhere\"}}]}}\n",
+      "workflows.argoproj.io/pod-name-format": "v2"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "nodeSelector": {
+          "lab": "nowhere"
+        },
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "echo",
+            "hi"
+          ],
+          "resources": {}
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {}
+  },
+  "status": {
+    "phase": "Running",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "finishedAt": null,
+    "progress": "0/1",
+    "nodes": {
+      "lab-pend": {
+        "id": "lab-pend",
+        "name": "lab-pend",
+        "displayName": "lab-pend",
+        "type": "Pod",
+        "templateName": "main",
+        "templateScope": "local/lab-pend",
+        "phase": "Pending",
+        "message": "Unschedulable: 0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1",
+        "taskResultSynced": true
+      }
+    },
+    "conditions": [
+      {
+        "type": "PodRunning",
+        "status": "False"
+      }
+    ],
+    "artifactRepositoryRef": {
+      "configMap": "artifact-repositories",
+      "key": "default-v1",
+      "namespace": "argo",
+      "artifactRepository": {
+        "archiveLogs": false
+      }
+    },
+    "artifactGCStatus": {
+      "notSpecified": true
+    }
+  }
+}

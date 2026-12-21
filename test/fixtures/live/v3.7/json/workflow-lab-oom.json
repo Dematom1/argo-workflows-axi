@@ -1,0 +1,102 @@
+{
+  "metadata": {
+    "name": "lab-oom",
+    "namespace": "argo",
+    "uid": "uid-6",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "labels": {
+      "workflows.argoproj.io/completed": "true",
+      "workflows.argoproj.io/phase": "Failed"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Workflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-oom\",\"namespace\":\"argo\"},\"spec\":{\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"args\":[\"x=$(head -c 300000000 /dev/zero | tr '\\\\0' a); echo $x | wc -c\"],\"command\":[\"sh\",\"-c\"],\"image\":\"busybox:1.37\",\"resources\":{\"limits\":{\"memory\":\"32Mi\"}}},\"name\":\"main\"}]}}\n",
+      "workflows.argoproj.io/pod-name-format": "v2"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "sh",
+            "-c"
+          ],
+          "args": [
+            "x=$(head -c 300000000 /dev/zero | tr '\\0' a); echo $x | wc -c"
+          ],
+          "resources": {
+            "limits": {
+              "memory": "32Mi"
+            }
+          }
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {}
+  },
+  "status": {
+    "phase": "Failed",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "finishedAt": "2026-01-01T00:00:30Z",
+    "progress": "0/1",
+    "message": "main: OOMKilled (exit code 137)",
+    "nodes": {
+      "lab-oom": {
+        "id": "lab-oom",
+        "name": "lab-oom",
+        "displayName": "lab-oom",
+        "type": "Pod",
+        "templateName": "main",
+        "templateScope": "local/lab-oom",
+        "phase": "Failed",
+        "message": "main: OOMKilled (exit code 137)",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": "2026-01-01T00:00:00Z",
+        "progress": "0/1",
+        "resourcesDuration": {
+          "cpu": 1,
+          "memory": 1
+        },
+        "outputs": {
+          "exitCode": "137"
+        },
+        "hostNodeName": "lab-cluster-control-plane",
+        "taskResultSynced": true
+      }
+    },
+    "conditions": [
+      {
+        "type": "PodRunning",
+        "status": "False"
+      },
+      {
+        "type": "Completed",
+        "status": "True"
+      }
+    ],
+    "resourcesDuration": {
+      "cpu": 1,
+      "memory": 1
+    },
+    "artifactRepositoryRef": {
+      "configMap": "artifact-repositories",
+      "key": "default-v1",
+      "namespace": "argo",
+      "artifactRepository": {
+        "archiveLogs": false
+      }
+    },
+    "artifactGCStatus": {
+      "notSpecified": true
+    }
+  }
+}

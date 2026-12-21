@@ -1,8 +1,10 @@
 /**
- * Hand-built fixtures shaped after `argo ... -o json` output for v3.7 and
- * v4.1 (Workflow, CronWorkflow and WorkflowTemplate objects). They are not
- * recordings: recorded fixtures come from the separately approved real
- * verification pass.
+ * Hand-built Workflow, CronWorkflow and WorkflowTemplate objects for cases a
+ * quick-start cannot produce: secret-bearing values, fixed names and hashes
+ * the write-preview tests assert, and states such as a stuck Pending
+ * workflow. They are not recordings: `fixtures/live/` (made by
+ * `node test/live-lab.mjs --record`) is the authority on argo's real output,
+ * and `live-fixtures.test.ts` tests the read views against it.
  */
 
 const NOW = Date.now();

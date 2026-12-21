@@ -1,0 +1,182 @@
+[
+  {
+    "scenario": "workflow-missing",
+    "argv": [
+      "get",
+      "no-such-workflow",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "time=\"2025-12-31T18:00:30Z\" level=error msg=\"failed to get live workflow: workflows.argoproj.io \\\"no-such-workflow\\\" not found; failed to get archived workflow: getting archived workflows not supported\"\nError: rpc error: code = NotFound desc = workflows.argoproj.io \"no-such-workflow\" not found\n",
+    "stdout": "",
+    "expect": "NOT_FOUND",
+    "axiCode": "NOT_FOUND",
+    "axiExpect": "NOT_FOUND"
+  },
+  {
+    "scenario": "template-missing",
+    "argv": [
+      "template",
+      "get",
+      "no-such-template",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "Error: rpc error: code = NotFound desc = workflowtemplates.argoproj.io \"no-such-template\" not found\n",
+    "stdout": "",
+    "expect": "NOT_FOUND",
+    "axiCode": "NOT_FOUND",
+    "axiExpect": "NOT_FOUND"
+  },
+  {
+    "scenario": "context-missing",
+    "argv": [
+      "list",
+      "--context",
+      "no-such-context",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "Error: context \"no-such-context\" does not exist\n",
+    "stdout": "",
+    "expect": "CONTEXT_NOT_FOUND",
+    "axiCode": "CONTEXT_NOT_FOUND",
+    "axiExpect": "CONTEXT_NOT_FOUND"
+  },
+  {
+    "scenario": "token-rejected",
+    "argv": [
+      "list",
+      "--context",
+      "lab-bad-token",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "time=\"2025-12-31T18:00:30Z\" level=fatal msg=Unauthorized\n",
+    "stdout": "",
+    "expect": "AUTH_REQUIRED",
+    "axiCode": "AUTH_REQUIRED",
+    "axiExpect": "AUTH_REQUIRED"
+  },
+  {
+    "scenario": "rbac-denied",
+    "argv": [
+      "list",
+      "--context",
+      "lab-no-rbac",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "Error: rpc error: code = PermissionDenied desc = Permission denied, you are not allowed to list workflows in namespace \"argo\". Maybe you want to specify a namespace with query parameter `.namespace=argo`?\n",
+    "stdout": "",
+    "expect": "FORBIDDEN",
+    "axiCode": "FORBIDDEN",
+    "axiExpect": "FORBIDDEN"
+  },
+  {
+    "scenario": "cluster-unreachable",
+    "argv": [
+      "list",
+      "--context",
+      "lab-dead",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "time=\"2025-12-31T18:00:30Z\" level=fatal msg=\"Post \\\"https://10.0.0.1:9/apis/authorization.k8s.io/v1/selfsubjectaccessreviews\\\": dial tcp 10.0.0.1:9: connect: connection refused\"\n",
+    "stdout": "",
+    "expect": "SERVER_UNREACHABLE",
+    "axiCode": "SERVER_UNREACHABLE",
+    "axiExpect": "SERVER_UNREACHABLE"
+  },
+  {
+    "scenario": "argo-server-no-token",
+    "argv": [
+      "list",
+      "--argo-server",
+      "localhost:9",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "time=\"2025-12-31T18:00:30Z\" level=fatal msg=\"could not find a token\"\n",
+    "stdout": "",
+    "expect": "AUTH_REQUIRED",
+    "axiCode": "AUTH_REQUIRED",
+    "axiExpect": "AUTH_REQUIRED"
+  },
+  {
+    "scenario": "argo-server-unreachable",
+    "argv": [
+      "list",
+      "--argo-server",
+      "localhost:9",
+      "-n",
+      "argo"
+    ],
+    "exit": 1,
+    "stderr": "Error: rpc error: code = Unavailable desc = connection error: desc = \"transport: Error while dialing: dial tcp 10.0.0.1:9: connect: connection refused\"\n",
+    "stdout": "",
+    "expect": "SERVER_UNREACHABLE",
+    "axiCode": "SERVER_UNREACHABLE",
+    "axiExpect": "SERVER_UNREACHABLE"
+  },
+  {
+    "scenario": "archive-without-server",
+    "argv": [
+      "archive",
+      "list"
+    ],
+    "exit": 1,
+    "stderr": "Error: this is impossible if you are not using the Argo Server, see https://argo-workflows.readthedocs.io/en/release-3.7/cli/argo\n",
+    "stdout": "",
+    "expect": "UNSUPPORTED_IN_MODE",
+    "axiCode": "UNSUPPORTED_IN_MODE",
+    "axiExpect": "UNSUPPORTED_IN_MODE"
+  },
+  {
+    "scenario": "submit-existing-name",
+    "argv": [
+      "submit",
+      "--from",
+      "workflowtemplate/lab-template",
+      "-p",
+      "date=x",
+      "-n",
+      "argo",
+      "--name",
+      "lab-ok"
+    ],
+    "exit": 1,
+    "stderr": "Error: Failed to submit workflow: rpc error: code = AlreadyExists desc = workflows.argoproj.io \"lab-ok\" already exists, the server was not able to generate a unique name for the object\n",
+    "stdout": "",
+    "expect": "ALREADY_EXISTS",
+    "axiCode": "result:already_exists",
+    "axiExpect": "result:already_exists"
+  },
+  {
+    "scenario": "submit-unknown-entrypoint",
+    "argv": [
+      "submit",
+      "--from",
+      "workflowtemplate/lab-template",
+      "-p",
+      "date=x",
+      "-n",
+      "argo",
+      "--entrypoint",
+      "no-such-template"
+    ],
+    "exit": 1,
+    "stderr": "Error: Failed to submit workflow: rpc error: code = InvalidArgument desc = template reference lab-template.no-such-template not found\n",
+    "stdout": "",
+    "expect": "INVALID_REQUEST",
+    "axiCode": "INVALID_REQUEST",
+    "axiExpect": "INVALID_REQUEST"
+  }
+]

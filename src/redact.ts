@@ -16,6 +16,13 @@ export function isSensitiveKey(key: string): boolean {
 
 const PAIR_VALUE_KEYS = ["value", "default"];
 
+/**
+ * `kubectl apply` stores the whole applied manifest here as one JSON string.
+ * Parameter and env values sit in it as `"name":"db-password","value":"..."`,
+ * which the key and pair rules cannot see, so the annotation is withheld whole.
+ */
+const LAST_APPLIED = "kubectl.kubernetes.io/last-applied-configuration";
+
 export interface Redacted<T> {
   value: T;
   count: number;
@@ -32,6 +39,10 @@ export function redactValue<T>(input: T): Redacted<T> {
 
   const walk = (node: unknown, parentKey?: string): unknown => {
     if (typeof node === "string") {
+      if (parentKey === LAST_APPLIED) {
+        count += 1;
+        return REDACTED;
+      }
       if (parentKey !== undefined && isSensitiveKey(parentKey)) {
         count += 1;
         return REDACTED;

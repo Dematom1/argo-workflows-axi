@@ -1,0 +1,126 @@
+{
+  "metadata": {
+    "name": "lab-run",
+    "namespace": "argo",
+    "uid": "uid-2",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "labels": {
+      "workflows.argoproj.io/completed": "false",
+      "workflows.argoproj.io/phase": "Running"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Workflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-run\",\"namespace\":\"argo\"},\"spec\":{\"entrypoint\":\"main\",\"templates\":[{\"name\":\"main\",\"steps\":[[{\"name\":\"a\",\"template\":\"sleepy\"}]]},{\"container\":{\"command\":[\"sleep\",\"900\"],\"image\":\"busybox:1.37\"},\"name\":\"sleepy\"}]}}\n",
+      "workflows.argoproj.io/pod-name-format": "v2",
+      "workflows.argoproj.io/trace-id": "76a203238d78a9858a9a48d4c180ef75"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "steps": [
+          [
+            {
+              "name": "a",
+              "template": "sleepy",
+              "arguments": {}
+            }
+          ]
+        ]
+      },
+      {
+        "name": "sleepy",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "sleep",
+            "900"
+          ],
+          "resources": {}
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {}
+  },
+  "status": {
+    "phase": "Running",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "finishedAt": null,
+    "progress": "0/1",
+    "nodes": {
+      "lab-run": {
+        "id": "lab-run",
+        "name": "lab-run",
+        "displayName": "lab-run",
+        "type": "Steps",
+        "templateName": "main",
+        "templateScope": "local/lab-run",
+        "phase": "Running",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1",
+        "children": [
+          "lab-run-1861977718"
+        ]
+      },
+      "lab-run-1861977718": {
+        "id": "lab-run-1861977718",
+        "name": "lab-run[0]",
+        "displayName": "[0]",
+        "type": "StepGroup",
+        "templateScope": "local/lab-run",
+        "phase": "Running",
+        "boundaryID": "lab-run",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1",
+        "nodeFlag": {},
+        "children": [
+          "lab-run-3772818123"
+        ]
+      },
+      "lab-run-3772818123": {
+        "id": "lab-run-3772818123",
+        "name": "lab-run[0].a",
+        "displayName": "a",
+        "type": "Pod",
+        "templateName": "sleepy",
+        "templateScope": "local/lab-run",
+        "phase": "Running",
+        "boundaryID": "lab-run",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": null,
+        "progress": "0/1",
+        "hostNodeName": "lab-cluster-control-plane",
+        "taskResultSynced": false
+      }
+    },
+    "conditions": [
+      {
+        "type": "PodRunning",
+        "status": "True"
+      }
+    ],
+    "artifactRepositoryRef": {
+      "configMap": "artifact-repositories",
+      "key": "default-v1",
+      "namespace": "argo",
+      "artifactRepository": {
+        "archiveLogs": false
+      }
+    },
+    "artifactGCStatus": {
+      "notSpecified": true
+    }
+  }
+}

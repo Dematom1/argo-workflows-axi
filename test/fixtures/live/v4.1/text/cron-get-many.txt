@@ -1,0 +1,165 @@
+{
+    "metadata": {
+        "name": "lab-cron-active",
+        "namespace": "argo",
+        "uid": "055c5384-b1cf-488c-b719-20e33fa5d3e0",
+        "resourceVersion": "832",
+        "generation": 1,
+        "creationTimestamp": "2026-01-01T00:00:00Z",
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"CronWorkflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-cron-active\",\"namespace\":\"argo\"},\"spec\":{\"concurrencyPolicy\":\"Forbid\",\"schedules\":[\"0 0 1 1 *\"],\"timezone\":\"Europe/Budapest\",\"workflowSpec\":{\"arguments\":{\"parameters\":[{\"name\":\"date\",\"value\":\"today\"}]},\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"command\":[\"echo\",\"cron\"],\"image\":\"busybox:1.37\"},\"name\":\"main\"}]}}}\n"
+        },
+        "managedFields": [
+            {
+                "manager": "kubectl-client-side-apply",
+                "operation": "Update",
+                "apiVersion": "argoproj.io/v1alpha1",
+                "time": "2026-01-01T00:00:00Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:annotations": {
+                            ".": {},
+                            "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                        }
+                    },
+                    "f:spec": {
+                        ".": {},
+                        "f:concurrencyPolicy": {},
+                        "f:schedules": {},
+                        "f:timezone": {},
+                        "f:workflowSpec": {
+                            ".": {},
+                            "f:arguments": {
+                                ".": {},
+                                "f:parameters": {}
+                            },
+                            "f:entrypoint": {},
+                            "f:templates": {}
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "spec": {
+        "workflowSpec": {
+            "templates": [
+                {
+                    "name": "main",
+                    "inputs": {},
+                    "outputs": {},
+                    "metadata": {},
+                    "container": {
+                        "name": "",
+                        "image": "busybox:1.37",
+                        "command": [
+                            "echo",
+                            "cron"
+                        ],
+                        "resources": {}
+                    }
+                }
+            ],
+            "entrypoint": "main",
+            "arguments": {
+                "parameters": [
+                    {
+                        "name": "date",
+                        "value": "today"
+                    }
+                ]
+            }
+        },
+        "concurrencyPolicy": "Forbid",
+        "timezone": "Europe/Budapest",
+        "schedules": [
+            "0 0 1 1 *"
+        ]
+    },
+    "status": {
+        "active": null,
+        "lastScheduledTime": null,
+        "conditions": null,
+        "succeeded": 0,
+        "failed": 0,
+        "phase": ""
+    }
+}
+{
+    "metadata": {
+        "name": "lab-cron-paused",
+        "namespace": "argo",
+        "uid": "ac473da7-bcf7-44ba-a0ee-40c1eb7a5350",
+        "resourceVersion": "833",
+        "generation": 1,
+        "creationTimestamp": "2026-01-01T00:00:00Z",
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"CronWorkflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-cron-paused\",\"namespace\":\"argo\"},\"spec\":{\"concurrencyPolicy\":\"Allow\",\"schedules\":[\"0 2 * * *\"],\"suspend\":true,\"workflowSpec\":{\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"command\":[\"echo\",\"cron\"],\"image\":\"busybox:1.37\"},\"name\":\"main\"}]}}}\n"
+        },
+        "managedFields": [
+            {
+                "manager": "kubectl-client-side-apply",
+                "operation": "Update",
+                "apiVersion": "argoproj.io/v1alpha1",
+                "time": "2026-01-01T00:00:00Z",
+                "fieldsType": "FieldsV1",
+                "fieldsV1": {
+                    "f:metadata": {
+                        "f:annotations": {
+                            ".": {},
+                            "f:kubectl.kubernetes.io/last-applied-configuration": {}
+                        }
+                    },
+                    "f:spec": {
+                        ".": {},
+                        "f:concurrencyPolicy": {},
+                        "f:schedules": {},
+                        "f:suspend": {},
+                        "f:workflowSpec": {
+                            ".": {},
+                            "f:entrypoint": {},
+                            "f:templates": {}
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "spec": {
+        "workflowSpec": {
+            "templates": [
+                {
+                    "name": "main",
+                    "inputs": {},
+                    "outputs": {},
+                    "metadata": {},
+                    "container": {
+                        "name": "",
+                        "image": "busybox:1.37",
+                        "command": [
+                            "echo",
+                            "cron"
+                        ],
+                        "resources": {}
+                    }
+                }
+            ],
+            "entrypoint": "main",
+            "arguments": {}
+        },
+        "concurrencyPolicy": "Allow",
+        "suspend": true,
+        "schedules": [
+            "0 2 * * *"
+        ]
+    },
+    "status": {
+        "active": null,
+        "lastScheduledTime": null,
+        "conditions": null,
+        "succeeded": 0,
+        "failed": 0,
+        "phase": ""
+    }
+}
