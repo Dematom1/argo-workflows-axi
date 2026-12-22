@@ -179,7 +179,7 @@ pnpm run check:skill   # fails if skills/argo-workflows-axi/SKILL.md is stale (r
 pnpm test
 ```
 
-Tests run the built CLI end to end against fake `argo` and `kubectl` executables (`test/fixtures/fake-cli.mjs`) with a hermetic `PATH`, `HOME` and `KUBECONFIG`. No test contacts a cluster or an Argo Server or reads real credentials. The fixtures are hand-built in the shape of `argo -o json` output for v3.7 and v4.1. Recording real fixtures needs a separately approved verification pass against a throwaway cluster.
+Tests run the built CLI end to end against fake `argo` and `kubectl` executables (`test/fixtures/fake-cli.mjs`) with a hermetic `PATH`, `HOME` and `KUBECONFIG`. No test contacts a cluster or an Argo Server or reads real credentials. `test/fixtures/live/` holds recordings of real `argo -o json`, log and stderr output from the Argo Workflows quick-start at v3.7 and v4.1; `test/fixtures/data.ts` keeps hand-built variants only for cases a quick-start cannot produce (secret-bearing values, write-preview mutations). Maintainers re-record and re-verify with `node test/live-lab.mjs --record` each quarter (see [ROADMAP.md](ROADMAP.md)); the lab is a script you run on purpose, never part of `pnpm test`.
 
 ## Releases
 

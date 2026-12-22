@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "name": "lab-ok",
+    "namespace": "argo",
+    "uid": "uid-5",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "labels": {
+      "workflows.argoproj.io/completed": "true",
+      "workflows.argoproj.io/phase": "Succeeded"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Workflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-ok\",\"namespace\":\"argo\"},\"spec\":{\"arguments\":{\"parameters\":[{\"name\":\"msg\",\"value\":\"hi\"},{\"name\":\"db-password\",\"value\":\"hunter2\"}]},\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"args\":[\"echo {{inputs.parameters.msg}}\"],\"command\":[\"sh\",\"-c\"],\"image\":\"busybox:1.37\"},\"inputs\":{\"parameters\":[{\"name\":\"msg\"}]},\"name\":\"main\"}]}}\n",
+      "workflows.argoproj.io/pod-name-format": "v2"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {
+          "parameters": [
+            {
+              "name": "msg"
+            }
+          ]
+        },
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "sh",
+            "-c"
+          ],
+          "args": [
+            "echo {{inputs.parameters.msg}}"
+          ],
+          "resources": {}
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {
+      "parameters": [
+        {
+          "name": "msg",
+          "value": "hi"
+        },
+        {
+          "name": "db-password",
+          "value": "hunter2"
+        }
+      ]
+    }
+  },
+  "status": {
+    "phase": "Succeeded",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "finishedAt": "2026-01-01T00:00:30Z",
+    "progress": "1/1",
+    "nodes": {
+      "lab-ok": {
+        "id": "lab-ok",
+        "name": "lab-ok",
+        "displayName": "lab-ok",
+        "type": "Pod",
+        "templateName": "main",
+        "templateScope": "local/lab-ok",
+        "phase": "Succeeded",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": "2026-01-01T00:00:00Z",
+        "progress": "1/1",
+        "resourcesDuration": {
+          "cpu": 1,
+          "memory": 1
+        },
+        "inputs": {
+          "parameters": [
+            {
+              "name": "msg",
+              "value": "hi"
+            }
+          ]
+        },
+        "outputs": {
+          "exitCode": "0"
+        },
+        "hostNodeName": "lab-cluster-control-plane",
+        "taskResultSynced": true
+      }
+    },
+    "conditions": [
+      {
+        "type": "PodRunning",
+        "status": "False"
+      },
+      {
+        "type": "Completed",
+        "status": "True"
+      }
+    ],
+    "resourcesDuration": {
+      "cpu": 1,
+      "memory": 1
+    },
+    "artifactRepositoryRef": {
+      "configMap": "artifact-repositories",
+      "key": "default-v1",
+      "namespace": "argo",
+      "artifactRepository": {
+        "archiveLogs": false
+      }
+    },
+    "artifactGCStatus": {
+      "notSpecified": true
+    }
+  }
+}

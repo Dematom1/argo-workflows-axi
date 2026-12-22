@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "name": "lab-cluster-template",
+    "uid": "uid-10",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"ClusterWorkflowTemplate\",\"metadata\":{\"annotations\":{},\"name\":\"lab-cluster-template\"},\"spec\":{\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"command\":[\"echo\",\"hi\"],\"image\":\"busybox:1.37\"},\"name\":\"main\"}]}}\n"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "echo",
+            "hi"
+          ],
+          "resources": {}
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {}
+  }
+}

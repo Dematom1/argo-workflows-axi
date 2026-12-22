@@ -1,0 +1,4 @@
+[34mlab-ok: time=2026-01-01T00:00:00Z level=INFO msg="waiting for signals" argo=true signalPath=/var/run/argo/ctr/main/signal[0m
+[34mlab-ok: hi[0m
+[34mlab-ok: time=2026-01-01T00:00:00Z level=INFO msg="sub-process exited" argo=true error=<nil>[0m
+[34mlab-ok: time=2026-01-01T00:00:00Z level=INFO msg="file signal handler exiting due to context cancellation" argo=true[0m

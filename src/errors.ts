@@ -51,7 +51,7 @@ const RULES: Rule[] = [
     ],
   },
   {
-    test: /code = Unauthenticated|\bUnauthorized\b|token (has )?expired|you must be logged in|invalid bearer token|unable to load in-cluster configuration|no configuration has been provided/i,
+    test: /code = Unauthenticated|\bUnauthorized\b|token (has )?expired|you must be logged in|invalid bearer token|could not find a token|unable to load in-cluster configuration|no configuration has been provided/i,
     code: "AUTH_REQUIRED",
     message: (d) => `Not authenticated to Argo Workflows: ${d}`,
     help: [
@@ -79,6 +79,14 @@ const RULES: Rule[] = [
     help: [],
   },
   {
+    // Argo words some InvalidArgument errors as "... not found" (an unknown
+    // entrypoint is "template reference x.y not found"); the gRPC code decides.
+    test: /code = (InvalidArgument|FailedPrecondition)/,
+    code: "INVALID_REQUEST",
+    message: (d) => `Argo rejected the request: ${d}`,
+    help: [],
+  },
+  {
     test: /code = NotFound|\bnot found\b/i,
     code: "NOT_FOUND",
     message: (d) => `Not found: ${d}`,
@@ -97,7 +105,7 @@ const RULES: Rule[] = [
     ],
   },
   {
-    test: /not supported in (kubernetes|k8s|offline)|only supported .*argo server|archive.* not supported/i,
+    test: /not supported in (kubernetes|k8s|offline)|impossible if you are not using the argo server|only supported .*argo server|archive.* not supported/i,
     code: "UNSUPPORTED_IN_MODE",
     message: (d) => `Not supported in this mode: ${d}`,
     help: [
@@ -114,6 +122,10 @@ const RULES: Rule[] = [
 
 const NOISE = /^(time="[^"]*"\s+)?level=(debug|info|warn|warning)\b/i;
 
+function unquote(text: string): string {
+  return text.replace(/\\"/g, '"');
+}
+
 /** Pull the most informative line out of argo's stderr (logrus or cobra style). */
 export function extractDetail(stderr: string): string {
   const lines = stderr
@@ -126,8 +138,19 @@ export function extractDetail(stderr: string): string {
     lines[0] ??
     "argo exited without an error message";
 
-  const msg = /msg="((?:[^"\\]|\\.)*)"/.exec(picked);
-  let detail = msg ? msg[1].replace(/\\"/g, '"') : picked;
+  let detail = picked;
+  const msg = /\bmsg=(?:"((?:[^"\\]|\\.)*)"|(\S+))/.exec(picked);
+  if (msg) {
+    detail = unquote(msg[1] ?? msg[2]);
+    // argo 4 logs through slog: the cause sits in error attributes after msg
+    // (msg="An error occurred during execution" error=Unauthorized).
+    const causes = [
+      ...picked
+        .slice(msg.index + msg[0].length)
+        .matchAll(/\b\w*[Ee]rror=(?:"((?:[^"\\]|\\.)*)"|(\S+))/g),
+    ].map((m) => unquote(m[1] ?? m[2]));
+    if (causes.length > 0) detail = `${detail}: ${causes.join("; ")}`;
+  }
   detail = detail.replace(/^Error:\s*/, "");
   const desc = /desc = (.*)$/.exec(detail);
   if (desc) {

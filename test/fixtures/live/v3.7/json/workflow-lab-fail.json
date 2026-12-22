@@ -1,0 +1,186 @@
+{
+  "metadata": {
+    "name": "lab-fail",
+    "namespace": "argo",
+    "uid": "uid-4",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "labels": {
+      "workflows.argoproj.io/completed": "true",
+      "workflows.argoproj.io/phase": "Failed"
+    },
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Workflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-fail\",\"namespace\":\"argo\"},\"spec\":{\"entrypoint\":\"main\",\"templates\":[{\"dag\":{\"tasks\":[{\"name\":\"extract\",\"template\":\"ok\"},{\"dependencies\":[\"extract\"],\"name\":\"load\",\"template\":\"bad\"}]},\"name\":\"main\"},{\"container\":{\"args\":[\"echo extracted\"],\"command\":[\"sh\",\"-c\"],\"image\":\"busybox:1.37\"},\"name\":\"ok\"},{\"container\":{\"args\":[\"echo 'ERROR connect failed password=abc123'; echo more \\u003e\\u00262; exit 3\"],\"command\":[\"sh\",\"-c\"],\"image\":\"busybox:1.37\"},\"name\":\"bad\"}]}}\n",
+      "workflows.argoproj.io/pod-name-format": "v2"
+    }
+  },
+  "spec": {
+    "templates": [
+      {
+        "name": "main",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "dag": {
+          "tasks": [
+            {
+              "name": "extract",
+              "template": "ok",
+              "arguments": {}
+            },
+            {
+              "name": "load",
+              "template": "bad",
+              "arguments": {},
+              "dependencies": [
+                "extract"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "ok",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "sh",
+            "-c"
+          ],
+          "args": [
+            "echo extracted"
+          ],
+          "resources": {}
+        }
+      },
+      {
+        "name": "bad",
+        "inputs": {},
+        "outputs": {},
+        "metadata": {},
+        "container": {
+          "name": "",
+          "image": "busybox:1.37",
+          "command": [
+            "sh",
+            "-c"
+          ],
+          "args": [
+            "echo 'ERROR connect failed password=abc123'; echo more >&2; exit 3"
+          ],
+          "resources": {}
+        }
+      }
+    ],
+    "entrypoint": "main",
+    "arguments": {}
+  },
+  "status": {
+    "phase": "Failed",
+    "startedAt": "2026-01-01T00:00:00Z",
+    "finishedAt": "2026-01-01T00:00:30Z",
+    "progress": "1/2",
+    "nodes": {
+      "lab-fail": {
+        "id": "lab-fail",
+        "name": "lab-fail",
+        "displayName": "lab-fail",
+        "type": "DAG",
+        "templateName": "main",
+        "templateScope": "local/lab-fail",
+        "phase": "Failed",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": "2026-01-01T00:00:30Z",
+        "progress": "1/2",
+        "resourcesDuration": {
+          "cpu": 1,
+          "memory": 1
+        },
+        "children": [
+          "lab-fail-1400669048"
+        ],
+        "outboundNodes": [
+          "lab-fail-1999662555"
+        ]
+      },
+      "lab-fail-1400669048": {
+        "id": "lab-fail-1400669048",
+        "name": "lab-fail.extract",
+        "displayName": "extract",
+        "type": "Pod",
+        "templateName": "ok",
+        "templateScope": "local/lab-fail",
+        "phase": "Succeeded",
+        "boundaryID": "lab-fail",
+        "startedAt": "2026-01-01T00:00:00Z",
+        "finishedAt": "2026-01-01T00:00:00Z",
+        "progress": "1/1",
+        "resourcesDuration": {
+          "cpu": 1,
+          "memory": 1
+        },
+        "outputs": {
+          "exitCode": "0"
+        },
+        "children": [
+          "lab-fail-1999662555"
+        ],
+        "hostNodeName": "lab-cluster-control-plane",
+        "taskResultSynced": true
+      },
+      "lab-fail-1999662555": {
+        "id": "lab-fail-1999662555",
+        "name": "lab-fail.load",
+        "displayName": "load",
+        "type": "Pod",
+        "templateName": "bad",
+        "templateScope": "local/lab-fail",
+        "phase": "Failed",
+        "boundaryID": "lab-fail",
+        "message": "main: Error (exit code 3)",
+        "startedAt": "2026-01-01T00:00:30Z",
+        "finishedAt": "2026-01-01T00:00:30Z",
+        "progress": "0/1",
+        "resourcesDuration": {
+          "cpu": 1,
+          "memory": 1
+        },
+        "outputs": {
+          "exitCode": "3"
+        },
+        "hostNodeName": "lab-cluster-control-plane",
+        "taskResultSynced": true
+      }
+    },
+    "conditions": [
+      {
+        "type": "PodRunning",
+        "status": "False"
+      },
+      {
+        "type": "Completed",
+        "status": "True"
+      }
+    ],
+    "resourcesDuration": {
+      "cpu": 1,
+      "memory": 1
+    },
+    "artifactRepositoryRef": {
+      "configMap": "artifact-repositories",
+      "key": "default-v1",
+      "namespace": "argo",
+      "artifactRepository": {
+        "archiveLogs": false
+      }
+    },
+    "artifactGCStatus": {
+      "notSpecified": true
+    }
+  }
+}

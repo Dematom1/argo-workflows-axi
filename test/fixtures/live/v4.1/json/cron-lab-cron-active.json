@@ -1,0 +1,56 @@
+{
+  "metadata": {
+    "name": "lab-cron-active",
+    "namespace": "argo",
+    "uid": "uid-7",
+    "resourceVersion": "1",
+    "generation": 1,
+    "creationTimestamp": "2026-01-01T00:00:00Z",
+    "annotations": {
+      "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"CronWorkflow\",\"metadata\":{\"annotations\":{},\"name\":\"lab-cron-active\",\"namespace\":\"argo\"},\"spec\":{\"concurrencyPolicy\":\"Forbid\",\"schedules\":[\"0 0 1 1 *\"],\"timezone\":\"Europe/Budapest\",\"workflowSpec\":{\"arguments\":{\"parameters\":[{\"name\":\"date\",\"value\":\"today\"}]},\"entrypoint\":\"main\",\"templates\":[{\"container\":{\"command\":[\"echo\",\"cron\"],\"image\":\"busybox:1.37\"},\"name\":\"main\"}]}}}\n"
+    }
+  },
+  "spec": {
+    "workflowSpec": {
+      "templates": [
+        {
+          "name": "main",
+          "inputs": {},
+          "outputs": {},
+          "metadata": {},
+          "container": {
+            "name": "",
+            "image": "busybox:1.37",
+            "command": [
+              "echo",
+              "cron"
+            ],
+            "resources": {}
+          }
+        }
+      ],
+      "entrypoint": "main",
+      "arguments": {
+        "parameters": [
+          {
+            "name": "date",
+            "value": "today"
+          }
+        ]
+      }
+    },
+    "concurrencyPolicy": "Forbid",
+    "timezone": "Europe/Budapest",
+    "schedules": [
+      "0 0 1 1 *"
+    ]
+  },
+  "status": {
+    "active": null,
+    "lastScheduledTime": null,
+    "conditions": null,
+    "succeeded": 0,
+    "failed": 0,
+    "phase": ""
+  }
+}
