@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>Dematom1/oss-workflows//renovate/axi#4f46e76caa8be8b84ce935e06c1fe76783f7f81d"
+  ],
+  "enabledManagers": ["github-actions"],
+  "packageRules": [
+    {
+      "description": "Other GitHub Actions stay out of Renovate; their updates are normal pull requests",
+      "matchManagers": ["github-actions"],
+      "enabled": false
+    },
+    {
+      "description": "The shared-rules caller is updated alone, and Renovate merges its update pull request itself after the checks pass",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["Dematom1/oss-workflows"],
+      "enabled": true,
+      "groupName": null,
+      "internalChecksFilter": "strict",
+      "automerge": true,
+      "automergeType": "pr",
+      "automergeStrategy": "squash",
+      "platformAutomerge": false
+    }
+  ]
+}
