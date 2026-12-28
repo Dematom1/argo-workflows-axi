@@ -57,7 +57,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "oxlint": "1.98.0",
+    "oxlint": "1.99.0",
     "prettier": "3.10.3",
     "tsx": "4.23.16",
     "typescript": "5.9.3",
