@@ -25,23 +25,16 @@ concurrency:
 
 jobs:
   release-please:
-    if: ${{ inputs.tag == '' }}
+    if: ${{ inputs.tag == '' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    # Holds the release App key and admits main only.
+    environment: trusted-main-automation
     permissions:
       contents: read
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - name: Check release app secrets
-        env:
-          APP_ID: ${{ secrets.RELEASE_APP_ID }}
-          APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-        run: |
-          if [[ -z "$APP_ID" || -z "$APP_PRIVATE_KEY" ]]; then
-            echo "::error::Missing RELEASE_APP_ID or RELEASE_APP_PRIVATE_KEY repository secrets. Create a GitHub App with only Contents and Pull requests read/write, install it on this repository, and save its App ID and private key as these secrets."
-            exit 1
-          fi
       - name: Create release app token
         id: app-token
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
@@ -54,7 +47,8 @@ jobs:
           permission-pull-requests: write
 
       # Actions are pinned to full commit SHAs (tags are mutable).
-      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+      - name: Open or publish the release
+        uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           token: ${{ steps.app-token.outputs.token }}
