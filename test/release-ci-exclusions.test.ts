@@ -106,8 +106,6 @@ describe("release-please publishing", () => {
       ])
       .filter(([, value]) => String(value).includes("secrets."));
     expect(secretRefs).toEqual([
-      ["APP_ID", "${{ secrets.RELEASE_APP_ID }}"],
-      ["APP_PRIVATE_KEY", "${{ secrets.RELEASE_APP_PRIVATE_KEY }}"],
       ["app-id", "${{ secrets.RELEASE_APP_ID }}"],
       ["private-key", "${{ secrets.RELEASE_APP_PRIVATE_KEY }}"],
     ]);

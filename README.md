@@ -183,7 +183,7 @@ Tests run the built CLI end to end against fake `argo` and `kubectl` executables
 
 ## Releases
 
-Release PRs are opened by the repository's GitHub App so their required checks run automatically. The release workflow requires the `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY` repository secrets; if either is missing, its error explains the required App permissions and setup.
+Release PRs are opened by the repository's GitHub App so their required checks run automatically. Only two jobs mint the App token: `release-please`, and the real run of the monthly release merge. Both run in the `trusted-main-automation` Environment, which admits `main` only and holds the `RELEASE_APP_ID` and `RELEASE_APP_PRIVATE_KEY` secrets. A dry run of `monthly-release.yml` uses the job's read-only token and finds the release pull request by the `RELEASE_APP_BOT_LOGIN` repository variable. A manual run of the merge from any other branch does nothing.
 
 GitHub releases are published to npm as staged versions. After staging, the release job summary shows the stage ID and package version; approve it with 2FA by running `axi-approve` or on [npmjs.com](https://www.npmjs.com/).
 
