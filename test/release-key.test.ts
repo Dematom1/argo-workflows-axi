@@ -236,12 +236,16 @@ describe("release key use", () => {
     const holders: string[] = [];
     for (const file of readdirSync(workflowsDir)) {
       const doc = load(file);
+      let checked = 0;
       for (const [name, job] of Object.entries(doc.jobs)) {
+        // The parsed value, so quoting cannot hide it.
+        expect(job.secrets, `${file} ${name}`).not.toBe("inherit");
         for (const step of job.steps ?? []) {
           if (!step.uses?.startsWith("actions/create-github-app-token@")) {
             continue;
           }
           holders.push(`${file} ${name}`);
+          checked++;
           expect(job.environment).toBe("trusted-main-automation");
           expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
           expect(step["continue-on-error"]).toBeUndefined();
@@ -249,16 +253,14 @@ describe("release key use", () => {
           expect(step.with?.["private-key"]).toBe(
             "${{ secrets.RELEASE_APP_PRIVATE_KEY }}",
           );
-          delete step.with?.["app-id"];
-          delete step.with?.["private-key"];
         }
       }
-      // With the two checked inputs removed, no scope may still read the key.
-      expect(JSON.stringify(doc), file).not.toMatch(
-        /RELEASE_APP_(ID|PRIVATE_KEY)/i,
-      );
+      // Each checked step accounts for two reads; any other, at any scope or
+      // through a YAML alias, raises the count.
+      const reads = JSON.stringify(doc).match(/RELEASE_APP_(ID|PRIVATE_KEY)/gi);
+      expect(reads?.length ?? 0, file).toBe(2 * checked);
       expect(readFileSync(join(workflowsDir, file), "utf8")).not.toMatch(
-        /secrets:\s*inherit|toJSON\(\s*secrets|secrets\[|secrets\.\*/i,
+        /toJSON\(\s*secrets|secrets\[|secrets\.\*/i,
       );
     }
     expect(holders.sort()).toEqual([
