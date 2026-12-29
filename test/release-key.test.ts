@@ -31,7 +31,8 @@ type Step = {
 type Job = {
   if?: string;
   uses?: string;
-  secrets?: unknown;
+  needs?: string;
+  outputs?: Record<string, string>;
   environment?: string;
   steps?: Step[];
 };
@@ -128,11 +129,12 @@ function runGate(event: string, ref: string, day: string): string {
   const script = load("monthly-release.yml").jobs.gate.steps?.[0].run;
   const output = join(bin, "output");
   writeFileSync(output, "");
-  // --norc: a bashrc would put the real date ahead of the stand-in.
-  const flags = ["--noprofile", "--norc", "-c"];
-  const result = spawnSync("bash", [...flags, script ?? "exit 1"], {
+  // Node's stdin pipe is a socket, which makes bash read the user's bashrc and
+  // put the real date ahead of the stand-in, so stdin is closed.
+  const result = spawnSync("/bin/bash", ["-c", script ?? "exit 1"], {
+    stdio: ["ignore", "pipe", "pipe"],
     env: {
-      PATH: `${bin}:${process.env.PATH}`,
+      PATH: bin,
       EVENT: event,
       GITHUB_REF: ref,
       GITHUB_OUTPUT: output,
@@ -147,6 +149,17 @@ describe("release key use", () => {
   it("merges with the key only from main, on the first Monday or a manual run with dry run off", () => {
     const doc = load("monthly-release.yml");
     expect(Object.keys(doc.on)).toEqual(["schedule", "workflow_dispatch"]);
+    expect(doc.on.schedule).toEqual([{ cron: "0 8 * * 1" }]);
+    expect(doc.on.workflow_dispatch).toMatchObject({
+      inputs: { "dry-run": { type: "boolean", default: true } },
+    });
+    const { gate, preview, release } = doc.jobs;
+    expect(gate.outputs).toEqual({ run: "${{ steps.gate.outputs.run }}" });
+    expect(gate.steps?.[0]).toMatchObject({
+      id: "gate",
+      env: { EVENT: "${{ github.event_name }}" },
+    });
+    expect([preview.needs, release.needs]).toEqual(["gate", "gate"]);
     const events: [string, Value][] = [
       ["schedule", null],
       ["workflow_dispatch", true],
@@ -207,10 +220,13 @@ describe("release key use", () => {
           ).toBe(ran);
           context["needs.release-please.outputs.release_created"] =
             ran && created ? "true" : "";
-          expect(
-            evaluate(doc.jobs.publish.if!.slice(3, -2), context),
-            where,
-          ).toBe(Boolean(tag) || (ran && created));
+          // Without a status function Actions skips a job whose need was
+          // skipped, whatever its condition says.
+          const publish = doc.jobs.publish.if!.slice(3, -2);
+          const overrides = /\b(always|cancelled|failure)\(\)/.test(publish);
+          expect((overrides || ran) && evaluate(publish, context), where).toBe(
+            Boolean(tag) || (ran && created),
+          );
         }
       }
     }
@@ -221,26 +237,28 @@ describe("release key use", () => {
     for (const file of readdirSync(workflowsDir)) {
       const doc = load(file);
       for (const [name, job] of Object.entries(doc.jobs)) {
-        expect(job.secrets, `${file} ${name}`).toBeUndefined();
         for (const step of job.steps ?? []) {
-          if (!/RELEASE_APP_(ID|PRIVATE_KEY)/.test(JSON.stringify(step))) {
+          if (!step.uses?.startsWith("actions/create-github-app-token@")) {
             continue;
           }
           holders.push(`${file} ${name}`);
           expect(job.environment).toBe("trusted-main-automation");
-          expect(step.uses).toMatch(
-            /^actions\/create-github-app-token@[0-9a-f]{40}$/,
-          );
-          expect(step.env).toBeUndefined();
+          expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
           expect(step["continue-on-error"]).toBeUndefined();
           expect(step.with?.["app-id"]).toBe("${{ secrets.RELEASE_APP_ID }}");
           expect(step.with?.["private-key"]).toBe(
             "${{ secrets.RELEASE_APP_PRIVATE_KEY }}",
           );
+          delete step.with?.["app-id"];
+          delete step.with?.["private-key"];
         }
       }
+      // With the two checked inputs removed, no scope may still read the key.
+      expect(JSON.stringify(doc), file).not.toMatch(
+        /RELEASE_APP_(ID|PRIVATE_KEY)/i,
+      );
       expect(readFileSync(join(workflowsDir, file), "utf8")).not.toMatch(
-        /secrets:\s*inherit|toJSON\(\s*secrets|secrets\[|secrets\.\*/,
+        /secrets:\s*inherit|toJSON\(\s*secrets|secrets\[|secrets\.\*/i,
       );
     }
     expect(holders.sort()).toEqual([
